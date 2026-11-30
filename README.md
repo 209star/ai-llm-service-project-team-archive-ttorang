@@ -13,19 +13,19 @@
 
 ### 1. 사진으로 반 공통 활동 기록 작성
 
-![업로드한 활동 사진, AI 분석 결과, 저장 완료 상태가 보이는 화면](docs/images/01-class-activity.png)
+![업로드한 활동 사진, AI 분석 결과, 저장 완료 상태가 보이는 화면](docs/images/01-class-activity.png.jpg)
 
 교사가 활동 사진을 올리면 AI가 활동 제목·내용·키워드 초안을 만듭니다. 교사는 초안을 확인하고 사진과 함께 저장한 뒤 원아별 기록 작성으로 넘어갑니다.
 
 ### 2. 원아별 활동 기록 작성 및 저장
 
-![원아별 활동 사진과 교사 메모, AI 초안 및 저장 상태가 보이는 화면](docs/images/02-child-activity.png)
+![원아별 활동 사진과 교사 메모, AI 초안 및 저장 상태가 보이는 화면](docs/images/02-child-activity.png.jpg)
 
 반 공통 활동 기록에 원아별 사진과 교사 메모를 더해 개별 활동 초안을 만듭니다. 교사는 초안을 검토하고 필요한 내용을 편집한 뒤 저장합니다.
 
 ### 3. 저장된 기록을 관찰일지에 재사용
 
-![누리과정 영역별 관찰일지 초안과 참고 활동 메모가 보이는 화면](docs/images/03-observation-draft.png)
+![누리과정 영역별 관찰일지 초안과 참고 활동 메모가 보이는 화면](docs/images/03-observation-draft.png.jpg)
 
 저장된 활동 메모를 바탕으로 누리과정 영역별 관찰일지 초안을 만듭니다. 교사는 기존 기록을 참고하며 초안을 검수하고 수정할 수 있습니다.
 
@@ -38,7 +38,7 @@
 - **활동 기록 목록·상세 화면 구현** — 전체·원아별 탭과 기간·반·키워드 필터를 추가하고, 목록에서 저장된 기록의 상세 내용을 열람할 수 있도록 연결했습니다. [목록 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/adffd92) · [상세 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/fb89b5b)
 - **관찰일지 생성에 쓰이는 원아 데이터 연동** — AI 관찰일지에 반영하는 원아 기질 정보를 코드에 정의된 초기 데이터에서 DB 조회 방식으로 전환했습니다. [DB 전환 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/780b9d9)
 
-![저장된 반 공통 AI 분석과 원아별 사진·기록을 함께 보여주는 활동 기록 상세 화면](docs/images/04-activity-detail.png)
+![저장된 반 공통 AI 분석과 원아별 사진·기록을 함께 보여주는 활동 기록 상세 화면](docs/images/04-activity-detail.png.jpg)
 
 *활동 기록 상세에서는 저장된 반 공통 AI 분석과 원아별 사진·기록을 한 화면에서 다시 확인할 수 있습니다.*
 
