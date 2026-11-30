@@ -1,65 +1,104 @@
 
 # 또랑 (TORING) · 유치원·어린이집 교사용 AI 기록 대시보드
 
-또랑은 교사가 한 번 남긴 활동 기록을 원아별 관찰 기록에 다시
-활용할 수 있도록 만든 B2B 웹 프로젝트입니다.
-AI Camp 6기 팀 프로젝트의 구현과 협업 이력을 보관한 저장소입니다.
+또랑은 교사가 한 번 남긴 반 활동 기록을 원아별 활동 기록과 관찰일지에 다시 활용할 수 있도록 만든 B2B 웹 데모입니다. AI Camp 6기 팀 프로젝트의 구현과 협업 이력을 담은 저장소입니다.
 
 ## 해결하려는 문제
 
-교사는 같은 활동을 반 전체 활동 기록과 원아별 관찰 기록에 반복해서
-작성합니다. 또랑은 반 공통 활동을 먼저 기록하고, 여기에 원아별 사진과
-메모를 더해 개별 기록을 작성하는 흐름을 구현했습니다.
+교사는 같은 활동을 반 전체 활동 기록과 원아별 관찰일지에 반복해서 작성합니다. 또랑은 반 공통 활동을 한 번 기록하고, 원아별 사진과 교사 메모를 더해 개별 기록을 작성할 수 있도록 이 과정을 연결했습니다.
 
 ## 핵심 사용 흐름
 
-1. 교사가 활동 사진을 올리고 반 공통 활동의 AI 분석 초안을 확인합니다.
-2. 활동 세션, 사진, AI 분석 결과를 저장합니다.
-3. 공통 활동 기록을 바탕으로 원아별 사진과 메모를 추가해 개별 기록을 작성합니다.
-4. 저장된 기록을 목록에서 검색하고 원아별 상세 내역을 확인합니다.
+**반 공통 활동 기록 → 원아별 활동 기록 → 관찰일지 초안**
 
-## MYEONJIN(MJ) 의 기여
+### 1. 사진으로 반 공통 활동 기록 작성
 
-- 활동 기록 1단계에서 사진과 함께 AI 분석 결과가 저장되도록 저장 기준 정의 및 구현
-  ([저장 스펙](docs/활동기록-저장-스펙.md), [커밋](../../commit/7192496))
-- 1단계만 저장된 작업을 다시 열면 이어쓰기 선택지를 제공하는 흐름 구현
-  ([커밋](../../commit/9ee3b42))
-- 전체·원아별 활동 기록 목록, 기간·반·키워드 필터 및 상세 열람 화면 구현
-  ([목록](../../commit/adffd92), [상세](../../commit/fb89b5b))
-- 관찰일지 생성에 반영하는 원아 기질 정보를 DB에서 조회하도록 변경
-  ([커밋](../../commit/780b9d9))
+![업로드한 활동 사진, AI 분석 결과, 저장 완료 상태가 보이는 화면](docs/images/01-class-activity.png)
 
-원아별 활동 기록의 2단계 저장은 팀원이 담당했습니다.
-이 저장소는 해당 프로젝트에서 구현한 데모 범위를 기록합니다.
+교사가 활동 사진을 올리면 AI가 활동 제목·내용·키워드 초안을 만듭니다. 교사는 초안을 확인하고 사진과 함께 저장한 뒤 원아별 기록 작성으로 넘어갑니다.
 
----
+### 2. 원아별 활동 기록 작성 및 저장
 
-## 🧩 기술 스택
+![원아별 활동 사진과 교사 메모, AI 초안 및 저장 상태가 보이는 화면](docs/images/02-child-activity.png)
+
+반 공통 활동 기록에 원아별 사진과 교사 메모를 더해 개별 활동 초안을 만듭니다. 교사는 초안을 검토하고 필요한 내용을 편집한 뒤 저장합니다.
+
+### 3. 저장된 기록을 관찰일지에 재사용
+
+![누리과정 영역별 관찰일지 초안과 참고 활동 메모가 보이는 화면](docs/images/03-observation-draft.png)
+
+저장된 활동 메모를 바탕으로 누리과정 영역별 관찰일지 초안을 만듭니다. 교사는 기존 기록을 참고하며 초안을 검수하고 수정할 수 있습니다.
+
+## MYEONGJIN(MJ)의 작업 기록
+
+교사용 대시보드에서 반 공통 활동의 **AI 분석 결과를 저장하고, 중단한 작업을 이어 쓰고, 저장된 기록을 다시 열람하는 흐름**을 설계하고 구현했습니다.
+
+- **AI 분석 저장 기준 정의 및 구현** — 사진만 저장되고 분석 결과가 누락되던 문제를 해결했습니다. 1단계 저장 시 활동 사진과 AI 분석 결과가 함께 Supabase에 남도록 저장 기준을 정의하고 구현했습니다. [저장 스펙](docs/활동기록-저장-스펙.md) · [구현 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/7192496)
+- **미완료 활동 기록 이어쓰기** — 당일 1단계 기록을 저장하고 2단계를 작성하지 않은 상태에서 작성 화면에 다시 들어오면 이어쓰기 선택지를 제공하도록 구현했습니다. [이어쓰기 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/9ee3b42)
+- **활동 기록 목록·상세 화면 구현** — 전체·원아별 탭과 기간·반·키워드 필터를 추가하고, 목록에서 저장된 기록의 상세 내용을 열람할 수 있도록 연결했습니다. [목록 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/adffd92) · [상세 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/fb89b5b)
+- **관찰일지 생성에 쓰이는 원아 데이터 연동** — AI 관찰일지에 반영하는 원아 기질 정보를 코드에 정의된 초기 데이터에서 DB 조회 방식으로 전환했습니다. [DB 전환 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/780b9d9)
+
+![저장된 반 공통 AI 분석과 원아별 사진·기록을 함께 보여주는 활동 기록 상세 화면](docs/images/04-activity-detail.png)
+
+*활동 기록 상세에서는 저장된 반 공통 AI 분석과 원아별 사진·기록을 한 화면에서 다시 확인할 수 있습니다.*
+
+2단계 원아별 활동 기록의 DB 연동과 저장은 팀원이 담당했습니다. [2단계 구현 커밋](https://github.com/209star/ai-llm-service-project-team-archive-ttorang/commit/5d3b6c9)
+
+## 기술 스택
 
 | 영역 | 사용 기술 |
-|---|---|
-| Framework | Next.js 14 (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS + shadcn/ui |
-| Auth / DB / Storage | Supabase (Auth, Postgres, Storage, RLS) |
-| LLM | Anthropic Claude (`@anthropic-ai/sdk`) |
-| Deploy | Vercel |
+| --- | --- |
+| 웹 애플리케이션 | Next.js 14 (App Router), TypeScript |
+| UI | Tailwind CSS, shadcn/ui |
+| 데이터베이스·파일 저장 | Supabase Postgres, Supabase Storage |
+| AI 기반 초안 생성 | Anthropic Claude (`@anthropic-ai/sdk`) |
 
----
+## 로컬 실행
 
-## ✅ 사전 요구사항
+Node.js 20 이상, Git, Supabase 프로젝트, Anthropic API 키가 필요합니다. 새 Supabase 프로젝트를 사용한다면 `supabase/migrations/`의 마이그레이션을 번호 순서대로 적용해 데모용 데이터베이스를 준비합니다.
 
-- **Node.js 18.17 이상** (권장: 20.x 또는 22.x)
-- **npm 9 이상** (Node와 함께 설치됨)
-- **Git**
-- Supabase 프로젝트 접근 권한 (팀 리더에게 요청)
-- Anthropic API Key
-
-버전 확인:
 ```bash
-node --version
-npm --version
+git clone https://github.com/209star/ai-llm-service-project-team-archive-ttorang.git
+cd ai-llm-service-project-team-archive-ttorang
+npm ci
+cp .env.example .env.local
 ```
+
+`.env.local`에 다음 설정값을 입력합니다.
+
+| 환경변수 | 용도 |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase 프로젝트 URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase 익명 키 |
+| `SUPABASE_SERVICE_ROLE_KEY` | 서버에서만 사용하는 Supabase 키 |
+| `ANTHROPIC_API_KEY` | 서버에서만 사용하는 Anthropic API 키 |
+
+`.env.local`은 커밋 대상에서 제외합니다. 이 데모는 사용자 인증 도입 전의 구조이므로 실행 시 데모용 데이터와 환경을 사용합니다.
+
+```bash
+npm run dev
+```
+
+브라우저에서 [http://localhost:3000](http://localhost:3000)을 열고 **대시보드 보기**를 누르면 `/dashboard`로 이동합니다.
+
+| 명령어 | 용도 |
+| --- | --- |
+| `npm run dev` | 로컬 개발 서버 실행 |
+| `npm run build` | 프로덕션 빌드 |
+| `npm run start` | 빌드 결과 실행 |
+| `npm run lint` | ESLint 검사 |
+
+Vercel을 연결하는 경우 프로젝트 설정에 위 환경변수를 등록합니다.
+
+## 주요 디렉터리
+
+| 경로 | 내용 |
+| --- | --- |
+| [`app/dashboard/`](app/dashboard/) | 활동 기록, 관찰일지, 알림장 등 대시보드 화면 |
+| [`app/api/`](app/api/) | 활동·원아별 기록 생성 등 API 라우트 |
+| [`lib/`](lib/) | Supabase 연결과 데이터 조회 로직 |
+| [`supabase/migrations/`](supabase/migrations/) | 데이터베이스 스키마와 데모 데이터 마이그레이션 |
+| [`docs/`](docs/) | 기능 정의, 저장 스펙, 팀 작업 문서 |
 
 ---
 
